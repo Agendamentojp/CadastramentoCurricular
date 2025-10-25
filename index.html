@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Entrevista para Primeiro Emprego</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #facc15;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      background: url('ChatGPT Image 24 de out. de 2025, 14_16_32.png') no-repeat center/cover;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: #1e3a8a;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    header h2 {
+      font-size: 1.2rem;
+      color: #1e40af;
+    }
+
+    form {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+      margin-top: -60px;
+    }
+
+    h3 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 2px solid #1e40af;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      background: #1e40af;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    footer {
+      text-align: center;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+      padding: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 ENTREVISTA PARA PRIMEIRO EMPREGO</h1>
+    <h2>VAGA DE ESTÁGIO | JOVEM APRENDIZ</h2>
+  </header>
+
+  <form id="form">
+    <h3>Preencher o Formulário Abaixo: 👇🏻</h3>
+
+    <label>✅ Nome Completo do JOVEM:</label>
+    <input type="text" name="nome" required>
+
+    <label>✅ Telefone:</label>
+    <input type="text" name="telefone" required>
+
+    <label>✅ Idade:</label>
+    <input type="number" name="idade" required>
+
+    <label>✅ Estado Civil:</label>
+    <input type="text" name="estadoCivil" required>
+
+    <label>✅ Bairro:</label>
+    <input type="text" name="bairro" required>
+
+    <label>✅ Cidade:</label>
+    <input type="text" name="cidade" required>
+
+    <label>✅ Turno que estuda:</label>
+    <input type="text" name="turno" required>
+
+    <label>✅ Nome COMPLETO do responsável PAI/MÃE:</label>
+    <input type="text" name="responsavel" required>
+
+    <label>✅ Telefone do responsável:</label>
+    <input type="text" name="telefoneResponsavel" required>
+
+    <button type="submit">Participar da Entrevista ✅</button>
+    <p id="msg" style="text-align:center; color:green; margin-top:10px;"></p>
+  </form>
+
+  <footer>
+    © Central de Agendamento João Pessoa — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzjpcs1gKxkN0f9Q2oQXHAaCN86WYri_xT3QxD7rLgf9qUMgO1bDVlhezUbjr-RZY4P/exec";
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const msg = document.getElementById("msg");
+
+      try {
+        await fetch(scriptURL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(data)
+        });
+        msg.textContent = "✅ Cadastro enviado com sucesso!";
+        form.reset();
+        setTimeout(() => (msg.textContent = ""), 4000);
+      } catch (err) {
+        msg.textContent = "❌ Erro ao enviar. Tente novamente.";
+      }
+    });
+  </script>
+</body>
+</html>
